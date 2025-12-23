@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KITABI Reader</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .reader-header {
+            background: rgba(var(--color-bg-h), 15%, 10%, 0.95);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            z-index: 10;
+        }
+
+        .reader-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--color-text-main);
+        }
+
+        .reader-content {
+            flex-grow: 1;
+            background: #2a2a35;
+            position: relative;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="reader-header">
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <a href="#" id="back-link" class="btn" style="padding: 0.5rem 1rem; font-size: 0.9rem;">&larr; Back</a>
+            <span class="reader-title" id="book-title-header">Loading Book...</span>
+        </div>
+        <div class="logo" style="font-size: 1.2rem;">KITABI Reader</div>
+    </header>
+
+    <main class="reader-content">
+        <!-- Using the existing PDF as a demo source -->
+        <iframe src="css%20fb%20(2).pdf" type="application/pdf">
+            <p>Your browser does not support PDFs. <a href="css%20fb%20(2).pdf">Download the PDF</a>.</p>
+        </iframe>
+    </main>
+
+    <script src="state.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const id = parseInt(params.get('id'));
+
+            // Default back link
+            const backLink = document.getElementById('back-link');
+            if (id) {
+                backLink.href = `book-detail.html?id=${id}`;
+
+                const book = State.getBook(id);
+                if (book) {
+                    document.getElementById('book-title-header').innerText = `Reading: ${book.title}`;
+                    document.title = `Reading ${book.title} | KITABI`;
+                }
+            } else {
+                backLink.href = 'library.html';
+                document.getElementById('book-title-header').innerText = "Reading Demo";
+            }
+        });
+    </script>
+</body>
+
+</html>

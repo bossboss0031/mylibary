@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KITABI Library | Discover Your Next Adventure</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">KITABI.</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="library.html">Library</a></li>
+                    <li><a href="favorites.html">Favorites</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                    <li><a href="login.html" class="btn btn-primary" style="padding: 0.5rem 1.5rem;">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Unlock a Universe of <br><span class="gradient-text">Infinite Stories</span></h1>
+                    <p>Dive into a curated collection of digital masterpieces. Organize, read, and explore your favorite
+                        books in a premium environment designed for readers.</p>
+                    <div class="hero-buttons">
+                        <a href="library.html" class="btn btn-primary">Browse Library</a>
+                        <a href="login.html" class="btn">Member Login</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="glass-card float-card">
+                        <div class="book-spine"></div>
+                        <div class="book-cover">
+                            <img src="photo_2025-12-23_17-57-03.jpg" alt="Featured Book Cover"
+                                style="width: 100%; height: 100%; object-fit: cover; opacity: 0.8;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Section (Static Mockup) -->
+        <section class="featured container">
+            <h2>Trending Now</h2>
+
+
+            <div class="grid-preview">
+                <!--Simple placeholders for visual interest -->
+                <div class="card-preview">
+                    <img src="photo_2025-12-23_13-33-15.jpg" alt="Trending Book 1">
+                </div>
+                <div class="card-preview">
+                    <img src="photo_2025-12-23_14-14-15.jpg" alt="Trending Book 2">
+                </div>
+                <div class="card-preview">
+                    <img src="photo_2025-12-23_14-14-17.jpg" alt="Trending Book 3">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 KITABI Library. All rights reserved.</p>
+    </footer>
+
+    <style>
+        /* Specific Home Page Styles */
+        .hero {
+            padding: 8rem 0 4rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        .gradient-text {
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--color-text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* Abstract Book Visualization */
+        .hero-visual {
+            position: relative;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .glass-card {
+            width: 280px;
+            height: 380px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            box-shadow: 20px 20px 50px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1));
+        }
+
+        .featured {
+            margin-top: 5rem;
+        }
+
+        .featured h2 {
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .grid-preview {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .card-preview {
+            max-width: 240px;
+            aspect-ratio: 2/3;
+            height: auto;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card-preview:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card-preview:hover img {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            h1 {
+                font-size: 3rem;
+            }
+
+            .grid-preview {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+
+</html>

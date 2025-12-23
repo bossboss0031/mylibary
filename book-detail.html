@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KITABI Library | Book Details</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">KITABI.</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="library.html" class="active">Library</a></li>
+                    <li><a href="favorites.html">Favorites</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container detail-container">
+        <!-- Visual Section -->
+        <div class="detail-visual">
+            <div class="book-3d">
+                <div class="side"></div>
+                <!-- Dynamic Content: Cover -->
+                <div class="front" id="book-cover-front" style="background: #333">
+                    ?
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Section -->
+        <div class="detail-content">
+            <h1 id="book-title">Loading...</h1>
+            <div class="detail-meta">
+                <span>By <span id="book-author">...</span></span>
+                <span>•</span>
+                <span>Sci-Fi / Adventure</span>
+                <span>•</span>
+                <span class="price-tag" id="book-price">...</span>
+            </div>
+
+            <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem; color: var(--color-text-muted);"
+                id="book-desc">
+                Loading details...
+            </p>
+
+            <div style="display: flex; gap: 1rem; margin-bottom: 3rem;">
+                <button class="btn btn-primary" id="btn-buy">Buy Now</button>
+                <button class="btn" id="btn-read">Read Now</button>
+                <button class="btn" id="btn-fav">Add to Favorites</button>
+            </div>
+
+            <!-- CSS Only Tabs -->
+            <div class="css-tabs">
+                <!-- Radio Inputs (Hidden logic) -->
+                <input type="radio" name="tabs" id="tab1" class="tab-input" checked>
+                <input type="radio" name="tabs" id="tab2" class="tab-input">
+                <input type="radio" name="tabs" id="tab3" class="tab-input">
+
+                <!-- Tab Labels -->
+                <div class="tab-labels">
+                    <label for="tab1" class="tab-label">Description</label>
+                    <label for="tab2" class="tab-label">Author</label>
+                    <label for="tab3" class="tab-label">Reviews</label>
+                </div>
+
+                <!-- Tab Contents -->
+                <div class="tab-content content-1">
+                    <p>Our library contains thousands of worlds. This is one of them. A gripping tale that explores the
+                        nuance of the human condition (or lack thereof).</p>
+                    <br>
+                    <p>Get ready for an unforgettable journey.</p>
+                </div>
+
+                <div class="tab-content content-2">
+                    <p><strong><span id="tab-author-name">The Author</span></strong> is a renowned writer known for
+                        weaving complex narratives with stunning visuals.</p>
+                </div>
+
+                <div class="tab-content content-3">
+                    <div
+                        style="margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 1rem;">
+                        <strong>ReaderOne</strong> <span style="color: gold;">★★★★★</span>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem; color: var(--color-text-muted);">Absolutely
+                            mind-blowing.</p>
+                    </div>
+                    <div>
+                        <strong>BookWorm</strong> <span style="color: gold;">★★★★☆</span>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem; color: var(--color-text-muted);">Great read!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 KITABI Library.</p>
+    </footer>
+
+    <!-- Login Required Modal -->
+    <div id="login-required" class="modal-overlay">
+        <div class="modal-content">
+            <a href="#" class="modal-close">&times;</a>
+            <div style="font-size: 3rem; margin-bottom: 1rem;">&#128274;</div>
+            <h3 style="margin-bottom: 1rem;">Login Required</h3>
+            <p style="color: var(--color-text-muted); margin-bottom: 2rem;">You must be logged in to purchase books or
+                add them to your favorites.</p>
+            <a href="login.html" class="btn btn-primary btn-full">Login Now</a>
+        </div>
+    </div>
+
+    <script src="state.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const id = parseInt(params.get('id'));
+
+            if (!id) {
+                document.getElementById('book-title').innerText = "Book Not Found";
+                return;
+            }
+
+            const book = State.getBook(id);
+            if (book) {
+                document.title = `KITABI Library | ${book.title}`;
+                document.getElementById('book-title').innerText = book.title;
+                document.getElementById('book-author').innerText = book.author;
+                document.getElementById('tab-author-name').innerText = book.author;
+                document.getElementById('book-price').innerText = '$' + book.price.toFixed(2);
+                if (book.coverImage) {
+                    const front = document.getElementById('book-cover-front');
+                    front.style.background = 'none';
+                    front.innerHTML = `<img src="${book.coverImage}" alt="${book.title}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 4px;">`;
+                } else {
+                    document.getElementById('book-cover-front').innerText = book.cover;
+                    document.getElementById('book-cover-front').style.background = book.color;
+                }
+
+                const updateFavBtn = () => {
+                    const favs = State.getFavorites();
+                    const btn = document.getElementById('btn-fav');
+                    if (favs.includes(book.id)) {
+                        btn.innerText = "Remove from Favorites";
+                        btn.style.background = "#ff4757";
+                        btn.style.borderColor = "#ff4757";
+                    } else {
+                        btn.innerText = "Add to Favorites";
+                        btn.style.background = ""; // Reset to default
+                        btn.style.borderColor = "";
+                    }
+                };
+
+                // Initial check
+                updateFavBtn();
+
+                // Wire up buttons
+                document.getElementById('btn-buy').onclick = () => State.addToCart(book.id);
+                document.getElementById('btn-read').onclick = () => window.location.href = `read.html?id=${book.id}`;
+                document.getElementById('btn-fav').onclick = () => {
+                    State.toggleFavorite(book.id);
+                    updateFavBtn();
+                };
+            } else {
+                document.getElementById('book-title').innerText = "Book Not Found";
+            }
+        });
+    </script>
+</body>
+
+</html>
